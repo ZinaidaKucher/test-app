@@ -4,16 +4,16 @@ An interactive command-line quiz game for learning JavaScript.
 
 ## Project overview
 
-Quiz CLI is a Node.js terminal application that loads multiple-choice quiz questions from `data/questions.json`, lets the user choose a category and question count, and then walks through the quiz one question at a time.
+Quiz CLI is a Node.js terminal application that loads multiple-choice quiz questions from `data/questions.json`, lets the user choose a category and question count, and walks through the quiz one question at a time.
 
 The application is built with ES modules and uses only built-in Node.js APIs.
 
-## What the app does
+### Core behavior
 
 From the codebase, the application supports:
 
 - category selection at startup
-- selecting the number of questions to answer
+- selecting how many questions to answer
 - answer selection by entering a number in the terminal
 - immediate correct/incorrect feedback
 - explanations shown after each question
@@ -91,6 +91,8 @@ What keyword is used to declare a constant in JavaScript?
 3. const
 4. define
 ```
+
+At the end of the quiz, the app prints the score and, when applicable, shows a review of incorrect answers.
 
 ## File structure
 
