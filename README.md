@@ -1,159 +1,185 @@
 # Quiz CLI
 
-An interactive command-line quiz game built with Node.js and ES modules.
+An interactive command-line quiz game for learning JavaScript.
 
-## Project Overview
+## Project overview
 
-Quiz CLI is a terminal-based learning game that tests JavaScript and programming knowledge through multiple-choice questions. It demonstrates modern Node.js features such as:
+Quiz CLI is a Node.js terminal application that loads multiple-choice quiz questions from `data/questions.json`, lets the user choose a category and question count, and then walks through the quiz one question at a time.
 
-- ES Modules (`import` / `export`)
-- Async/await and Promises
-- Built-in `readline` input handling
-- File system access with `node:fs/promises`
-- Object-oriented design with a `Quiz` class
-- ANSI color formatting for improved terminal UX
+The application is built with ES modules and uses only built-in Node.js APIs.
 
-The app loads quiz questions from a JSON file, lets the user choose a category and question count, then walks through the quiz one question at a time before showing a score summary and review of missed answers.
+## What the app does
 
-## Features
+From the codebase, the application supports:
 
-- Category selection at startup
-- Choice of all questions, 3 questions, or 5 questions when available
-- Randomized question order per quiz session
-- Immediate feedback after each answer
-- Progress bar and percentage tracking
-- Final results summary with performance message
-- Review of incorrect answers with explanations
-- No external dependencies required
+- category selection at startup
+- selecting the number of questions to answer
+- answer selection by entering a number in the terminal
+- immediate correct/incorrect feedback
+- explanations shown after each question
+- a progress bar and percentage indicator
+- final score results and review of missed questions
+- replaying the quiz after completion
 
-## Requirements
+## Setup instructions
 
-- Node.js 18 or newer
-- A terminal that supports ANSI escape codes for colored output
+### Requirements
 
-## Setup Instructions
+- Node.js `>=18.0.0`
 
-1. Clone the repository.
-2. Install dependencies (there are no runtime dependencies, but this keeps the project workflow consistent):
-   ```bash
-   npm install
-   ```
-3. Start the quiz:
-   ```bash
-   npm start
-   ```
+### Run the app
 
-## Usage
-
-Run the application from the project root:
+From the repository root:
 
 ```bash
 npm start
 ```
 
-### Interaction Flow
+This runs:
 
-1. Pick a category.
-2. Pick how many questions to answer.
-3. Press Enter to begin.
-4. Select answers by typing the option number.
-5. Review your score and explanations.
-6. Choose whether to play again.
+```bash
+node index.js
+```
 
-### Example Session
+### Run tests
+
+```bash
+npm test
+```
+
+This runs Node's built-in test runner:
+
+```bash
+node --test
+```
+
+## Usage examples
+
+### Start the quiz
+
+```bash
+npm start
+```
+
+### Example terminal flow
+
+The prompts in `index.js` and `src/input.js` show the expected interaction pattern:
 
 ```text
 Choose a category:
-  1. JavaScript Basics
-  2. Node.js Fundamentals
-  3. General Programming
+
+1. JavaScript Basics
+2. Node.js Fundamentals
+3. General Programming
 
 How many questions?
-  1. All questions
-  2. 3 questions
-  3. 5 questions
 
-Question 1 of 5
-What keyword is used to declare a constant in JavaScript?
-  1. var
-  2. let
-  3. const
-  4. define
+1. All questions
+2. 3 questions
+3. 5 questions
+
+Your choice (enter number):
 ```
 
-## File Structure
+During a quiz, the app shows progress and asks each multiple-choice question, such as:
+
+```text
+Question 1 of 5
+What keyword is used to declare a constant in JavaScript?
+1. var
+2. let
+3. const
+4. define
+```
+
+## File structure
 
 ```text
 .
 ├── data/
-│   └── questions.json     # Quiz content organized by category
-├── index.js               # Application entry point and main game loop
-├── package.json           # Project metadata and npm scripts
+│   └── questions.json
+├── index.js
+├── package.json
 └── src/
-    ├── colors.js         # ANSI color helper utilities
-    ├── input.js          # Readline-based terminal input helpers
-    └── quiz.js           # Quiz class and game logic
+    ├── colors.js
+    ├── input.js
+    └── quiz.js
 ```
 
-## How It Works
+## Repository files and responsibilities
 
 ### `index.js`
 
-- Loads questions from `data/questions.json`
-- Displays the banner and manages the main menu flow
-- Creates a `Quiz` instance for the chosen category
-- Handles replay logic and application shutdown
+- loads quiz data from `data/questions.json`
+- prints the terminal banner
+- prompts for category and question count
+- creates and runs the quiz loop
+- handles replay and shutdown logic
 
 ### `src/quiz.js`
 
-- Shuffles questions using the Fisher-Yates algorithm
-- Tracks current question, progress, score, and answers
-- Displays each question and validates user input
-- Prints the final results and review section
+- defines the `Quiz` class
+- shuffles questions with Fisher-Yates
+- tracks current question, score, answers, and progress
+- asks questions and validates answers
+- displays the final results and review section
 
 ### `src/input.js`
 
-Provides reusable terminal input helpers:
-
-- `createInterface()` - initializes `readline`
-- `prompt()` - reads a line of input
-- `select()` - presents numbered options and validates selection
-- `confirm()` - handles yes/no prompts
-- `pressEnter()` - pauses until Enter is pressed
+- wraps Node.js `readline`
+- provides `createInterface()`, `prompt()`, `select()`, `confirm()`, and `pressEnter()`
 
 ### `src/colors.js`
 
-Contains ANSI escape code helpers for consistent formatted terminal output.
+- defines ANSI color helpers and formatted output utilities
+- provides `success`, `error`, `warning`, `info`, and `highlight` helpers
 
 ### `data/questions.json`
 
-Stores quiz categories and question objects. Each question includes:
+Contains quiz categories and question data. Each question object includes:
 
 - `question`
 - `options`
-- `answer` (zero-based index)
+- `answer` as a zero-based index
 - `explanation`
 
-## Adding or Updating Questions
+## Quiz content
 
-To add more quiz content, edit `data/questions.json` and follow the existing structure:
+The JSON data includes these categories:
 
-- Add a new category key under `categories`
-- Provide a human-friendly `name`
-- Add question objects with four options and the correct answer index
-- Include an `explanation` to improve learning value
+- JavaScript Basics
+- Node.js Fundamentals
+- General Programming
 
-## Scripts
+Each category currently contains 5 questions.
 
-- `npm start` - Launches the quiz app
-- `npm test` - Runs Node's built-in test runner (`node --test`)
+## Configuration specifics
+
+From `package.json`:
+
+- name: `quiz-cli`
+- version: `1.0.0`
+- description: `An interactive command-line quiz game for learning JavaScript`
+- entry point: `index.js`
+- module type: `module`
+- scripts:
+  - `start`: `node index.js`
+  - `test`: `node --test`
+- keywords: `cli`, `quiz`, `game`, `educational`
+- license: `MIT`
+- engines: `node >=18.0.0`
 
 ## Notes
 
-- There are currently no test files in the repository, so `npm test` will succeed only if tests are added later.
-- The project does not use third-party packages.
-- Question order is randomized each time you start a quiz.
+- The project does not declare any external dependencies.
+- Questions are shuffled each time a quiz starts.
+- Correct answers are checked by comparing the selected option index to the `answer` field in the question data.
+- The code uses built-in modules including `node:fs/promises`, `node:url`, `node:path`, and `node:readline`.
 
 ## License
 
 MIT
+
+## Contribution guidelines
+
+No contribution guidelines are present in the repository files provided.
